@@ -57,8 +57,12 @@
   color: var(--color-muted);
 }
 
-.req {
-  color: var(--color-accent-2);
+.hint {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--color-muted);
 }
 
 .field {
@@ -74,7 +78,7 @@
   color: var(--color-text);
 }
 
-.field label:not(.radio-option):not(.checkbox-option) {
+.field label:not(.checkbox-option) {
   font-size: 15px;
   font-weight: 600;
   color: var(--color-text);
@@ -124,22 +128,22 @@ textarea {
   font-family: var(--font-sans);
 }
 
-.radio-option,
 .checkbox-option {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   font-size: 15px;
+  line-height: 1.5;
   color: var(--color-text);
   cursor: pointer;
 }
 
-.radio-option input,
 .checkbox-option input {
   width: 18px;
   height: 18px;
   accent-color: var(--color-accent);
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .field-conditional {
@@ -159,11 +163,54 @@ textarea {
   cursor: pointer;
 }
 
-.intake-note {
-  text-align: center;
+.intake-warning {
+  border: 1px solid var(--color-accent);
+  border-radius: 16px;
+  background: rgba(33, 150, 243, 0.08);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.warning-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.warning-list {
+  margin: 0;
+  padding-inline-start: 20px;
   color: var(--color-accent-2);
   font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.warning-note {
   margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.warning-send {
+  align-self: flex-start;
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent-2);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.warning-send:hover {
+  background: rgba(33, 150, 243, 0.15);
 }
 
 @media (max-width: 480px) {

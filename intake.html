@@ -19,13 +19,15 @@
        - WHATSAPP_NUMBER (in the <script> at the bottom) is set to
          Nik's real number. If it ever changes, it needs updating there
          — international format, country code, no leading 0, no + .
+       - NOTHING is required. If key fields are left empty the client
+         gets a warning listing them, but can still send.
   ============================================================= -->
 
   <main class="intake">
     <div class="intake-intro">
       <p class="kicker">שאלון לקוחות חדשים</p>
       <h1>בואו נכיר את הפרויקט שלכם</h1>
-      <p class="intake-lede">כמה שאלות קצרות שיעזרו לי להבין בדיוק מה אתם צריכים ולתת לכם הצעה מדויקת. לוקח בערך 2 דקות.</p>
+      <p class="intake-lede">כמה שאלות קצרות שיעזרו לי להבין בדיוק מה אתם צריכים ולתת לכם הצעה מדויקת. לוקח בערך 2 דקות, וכל השאלות אופציונליות — אפשר לדלג על מה שלא רלוונטי.</p>
     </div>
 
     <form id="intake-form" class="intake-form" novalidate>
@@ -34,18 +36,18 @@
         <legend class="label">פרטי התקשרות</legend>
 
         <div class="field">
-          <label for="name">שם מלא <span class="req">*</span></label>
-          <input type="text" id="name" name="name" placeholder="לדוגמה: רונה כהן" required />
+          <label for="name">שם מלא</label>
+          <input type="text" id="name" name="name" placeholder="לדוגמה: רונה כהן" />
         </div>
 
         <div class="field">
-          <label for="contact">איך הכי נוח ליצור איתכם קשר? <span class="req">*</span></label>
-          <input type="text" id="contact" name="contact" placeholder="מספר וואטסאפ או אימייל" required />
+          <label for="contact">איך הכי נוח ליצור אתכם קשר?</label>
+          <input type="text" id="contact" name="contact" placeholder="מספר וואטסאפ או אימייל" />
         </div>
       </fieldset>
 
       <fieldset class="intake-section">
-        <legend class="label">הפלטפורמות שלכם <span class="opt">(אופציונלי, אפשר לדלג)</span></legend>
+        <legend class="label">הפלטפורמות שלכם</legend>
 
         <div class="field">
           <label for="instagram">קישור לעמוד האינסטגרם</label>
@@ -62,27 +64,32 @@
         <legend class="label">סוג הפרויקט</legend>
 
         <div class="field">
-          <p class="field-label">איזה סוג עריכה מעניין אתכם? <span class="req">*</span></p>
-          <label class="radio-option">
-            <input type="radio" name="edit-type" value="עריכת יוטיוב" required />
+          <p class="field-label">איזה סוג עריכה מעניין אתכם? <span class="hint">אפשר לבחור את שניהם</span></p>
+          <label class="checkbox-option">
+            <input type="checkbox" name="edit-type" value="עריכת יוטיוב" />
             <span>עריכת יוטיוב (וידאו ארוך)</span>
           </label>
-          <label class="radio-option">
-            <input type="radio" name="edit-type" value="עריכת רילז / שורטס" required />
-            <span>עריכת רילז / שורטס (תוכן קצר)</span>
+          <label class="checkbox-option">
+            <input type="checkbox" name="edit-type" value="עריכת רילס / שורטס" />
+            <span>עריכת רילס / שורטס (תוכן קצר)</span>
           </label>
         </div>
 
         <div class="field field-conditional" id="reel-length-field" hidden>
-          <p class="field-label">אורך הרילס הרצוי <span class="req">*</span></p>
-          <label class="radio-option">
-            <input type="radio" name="reel-length" value="עד דקה" />
+          <p class="field-label">אורך הרילס הרצוי <span class="hint">אפשר לבחור את שניהם</span></p>
+          <label class="checkbox-option">
+            <input type="checkbox" name="reel-length" value="עד דקה" />
             <span>עד דקה</span>
           </label>
-          <label class="radio-option">
-            <input type="radio" name="reel-length" value="דקה עד 3 דקות" />
+          <label class="checkbox-option">
+            <input type="checkbox" name="reel-length" value="דקה עד 3 דקות" />
             <span>דקה עד 3 דקות</span>
           </label>
+        </div>
+
+        <div class="field">
+          <label for="project-notes">משהו נוסף על סוג הפרויקט?</label>
+          <textarea id="project-notes" name="project-notes" rows="2" placeholder="אפשר לפרט כאן בחופשיות..."></textarea>
         </div>
       </fieldset>
 
@@ -90,20 +97,25 @@
         <legend class="label">חומר הגלם</legend>
 
         <div class="field">
-          <p class="field-label">מאיפה מגיע חומר הגלם? <span class="req">*</span></p>
-          <label class="radio-option">
-            <input type="radio" name="source" value="צילום ישיר מהטלפון" required />
-            <span>צילום ישיר מהטלפון — מדברים ישר למצלמה, ברור ופשוט</span>
+          <p class="field-label">מאיפה מגיע חומר הגלם? <span class="hint">אפשר לבחור את שניהם</span></p>
+          <label class="checkbox-option">
+            <input type="checkbox" name="source" value="צילום ייעודי מול המצלמה" />
+            <span>צילום ייעודי — יושבים מול המצלמה ומצלמים סרטון עם מסר מוגדר מראש, בלי הפתעות בחומר</span>
           </label>
-          <label class="radio-option">
-            <input type="radio" name="source" value="סרטון ארוך שצריך לחלץ ממנו רגעים" required />
-            <span>סרטון ארוך שצריך לחלץ ממנו רגעים — למשל הופעה, הרצאה או פודקאסט</span>
+          <label class="checkbox-option">
+            <input type="checkbox" name="source" value="חומר גלם ארוך שצריך לחלץ ממנו" />
+            <span>חומר גלם ארוך — למשל הרצאה או הופעה על הבמה, שצריך לעבור עליו, לאתר את הרגעים החזקים ולקצר אותם לקטע קצר</span>
           </label>
         </div>
 
         <div class="field">
-          <label for="materials-link">קישור לחומרי גלם, אם כבר יש <span class="opt">(אופציונלי)</span></label>
+          <label for="materials-link">קישור לחומרי גלם, אם כבר יש</label>
           <input type="text" id="materials-link" name="materials-link" placeholder="Google Drive, WeTransfer וכו'" />
+        </div>
+
+        <div class="field">
+          <label for="source-notes">משהו נוסף על חומר הגלם?</label>
+          <textarea id="source-notes" name="source-notes" rows="2" placeholder="אפשר לפרט כאן בחופשיות..."></textarea>
         </div>
       </fieldset>
 
@@ -112,12 +124,12 @@
 
         <div class="field field-inline">
           <div>
-            <label for="quantity">כמה סרטונים תרצו? <span class="req">*</span></label>
-            <input type="number" id="quantity" name="quantity" min="1" placeholder="לדוגמה: 4" required />
+            <label for="quantity">כמה סרטונים תרצו?</label>
+            <input type="number" id="quantity" name="quantity" min="1" placeholder="לדוגמה: 4" />
           </div>
           <div>
-            <label for="cadence">תדירות <span class="req">*</span></label>
-            <select id="cadence" name="cadence" required>
+            <label for="cadence">תדירות</label>
+            <select id="cadence" name="cadence">
               <option value="" disabled selected>בחרו תדירות</option>
               <option value="ביום">ביום</option>
               <option value="בשבוע">בשבוע</option>
@@ -125,10 +137,15 @@
             </select>
           </div>
         </div>
+
+        <div class="field">
+          <label for="output-notes">רוצים לדייק את התפוקה?</label>
+          <textarea id="output-notes" name="output-notes" rows="2" placeholder="לדוגמה: 3 בשבוע בהתחלה ואז נגדיל..."></textarea>
+        </div>
       </fieldset>
 
       <fieldset class="intake-section">
-        <legend class="label">מה תרצו שיהיה בעריכה? <span class="opt">(אופציונלי, אפשר לבחור כמה שרוצים)</span></legend>
+        <legend class="label">מה תרצו שיהיה בעריכה?</legend>
 
         <label class="checkbox-option">
           <input type="checkbox" name="extras" value="כתוביות" />
@@ -142,99 +159,176 @@
           <input type="checkbox" name="extras" value="אפקטי סאונד" />
           <span>אפקטי סאונד</span>
         </label>
+        <label class="checkbox-option">
+          <input type="checkbox" name="extras" value="בי-רול AI" />
+          <span>בי-רול AI — קטעי המחשה שנוצרים בבינה מלאכותית</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" name="extras" value="בי-רול רגיל" />
+          <span>בי-רול רגיל — קטעי המחשה מצולמים או מארכיון</span>
+        </label>
+
+        <div class="field">
+          <label for="edit-notes">משהו נוסף שתרצו בעריכה?</label>
+          <textarea id="edit-notes" name="edit-notes" rows="2" placeholder="אפשר לפרט כאן בחופשיות..."></textarea>
+        </div>
       </fieldset>
 
       <fieldset class="intake-section">
-        <legend class="label">עוד משהו? <span class="opt">(אופציונלי)</span></legend>
+        <legend class="label">עוד משהו?</legend>
         <div class="field">
           <textarea id="notes" name="notes" rows="4" placeholder="כל מידע נוסף שיעזור לי להבין את הפרויקט..."></textarea>
         </div>
       </fieldset>
 
+      <div class="intake-warning" id="intake-warning" hidden>
+        <p class="warning-title">שימו לב, לא מילאתם:</p>
+        <ul class="warning-list" id="warning-list"></ul>
+        <p class="warning-note">אפשר להשלים עכשיו, או פשוט לשלוח ככה — גם ככה נדבר.</p>
+        <button type="button" class="warning-send" id="warning-send">שליחה בכל זאת</button>
+      </div>
+
       <button type="submit" class="intake-submit">שליחה בוואטסאפ</button>
-      <p class="intake-note" id="intake-error" hidden>נא למלא את כל שדות החובה המסומנים ב־*.</p>
     </form>
   </main>
 
   <script>
-    // TODO: replace with your real WhatsApp number — country code + number,
-    // no leading 0, no + or spaces or dashes. Example: 972501234567
+    // Nik's WhatsApp number — international format, no leading 0, no "+".
     const WHATSAPP_NUMBER = "972584226979";
 
     const form = document.getElementById("intake-form");
-    const editTypeRadios = form.querySelectorAll('input[name="edit-type"]');
+    const editTypeBoxes = form.querySelectorAll('input[name="edit-type"]');
     const reelLengthField = document.getElementById("reel-length-field");
-    const reelLengthRadios = form.querySelectorAll('input[name="reel-length"]');
-    const errorNote = document.getElementById("intake-error");
+    const reelLengthBoxes = form.querySelectorAll('input[name="reel-length"]');
+    const warningBox = document.getElementById("intake-warning");
+    const warningList = document.getElementById("warning-list");
+    const warningSend = document.getElementById("warning-send");
+
+    // Fields worth nudging about when empty. Everything else is free-form
+    // or genuinely optional, so it never triggers a warning.
+    const NUDGE_FIELDS = [
+      { name: "name", label: "שם מלא", kind: "text" },
+      { name: "contact", label: "דרך ליצירת קשר", kind: "text" },
+      { name: "edit-type", label: "סוג העריכה", kind: "choice" },
+      { name: "source", label: "מקור חומר הגלם", kind: "choice" },
+      { name: "quantity", label: "כמות הסרטונים", kind: "text" },
+      { name: "cadence", label: "תדירות", kind: "text" },
+    ];
 
     function isReelsSelected() {
-      return [...editTypeRadios].some((r) => r.checked && r.value === "עריכת רילז / שורטס");
+      return [...editTypeBoxes].some((b) => b.checked && b.value === "עריכת רילס / שורטס");
     }
 
     function syncReelLengthField() {
       const show = isReelsSelected();
       reelLengthField.hidden = !show;
-      reelLengthRadios.forEach((r) => { r.required = show; });
-      if (!show) reelLengthRadios.forEach((r) => { r.checked = false; });
+      if (!show) reelLengthBoxes.forEach((b) => { b.checked = false; });
     }
 
-    editTypeRadios.forEach((r) => r.addEventListener("change", syncReelLengthField));
+    editTypeBoxes.forEach((b) => b.addEventListener("change", syncReelLengthField));
     syncReelLengthField();
 
-    function buildMessage(data) {
-      const lines = [];
-      lines.push("היי ניקיטה, מילאתי את השאלון באתר, הנה הפרטים שלי:");
-      lines.push("");
-      lines.push(`שם: ${data.name}`);
-      lines.push(`יצירת קשר: ${data.contact}`);
-      if (data.instagram) lines.push(`אינסטגרם: ${data.instagram}`);
-      if (data.youtube) lines.push(`יוטיוב: ${data.youtube}`);
-      lines.push("");
-      lines.push(`סוג עריכה: ${data["edit-type"]}`);
-      if (data["reel-length"]) lines.push(`אורך רצוי: ${data["reel-length"]}`);
-      lines.push("");
-      lines.push(`מקור חומר הגלם: ${data.source}`);
-      if (data["materials-link"]) lines.push(`קישור לחומרים: ${data["materials-link"]}`);
-      lines.push("");
-      lines.push(`תפוקה רצויה: ${data.quantity} סרטונים ${data.cadence}`);
-      if (data.extras && data.extras.length) lines.push(`בעריכה: ${data.extras.join(", ")}`);
-      if (data.notes) {
+    function getMissing() {
+      const fd = new FormData(form);
+      return NUDGE_FIELDS.filter((f) => {
+        if (f.kind === "choice") return fd.getAll(f.name).length === 0;
+        return !(fd.get(f.name) || "").trim();
+      }).map((f) => f.label);
+    }
+
+    function collect() {
+      const fd = new FormData(form);
+      const text = (k) => (fd.get(k) || "").trim();
+      return {
+        name: text("name"),
+        contact: text("contact"),
+        instagram: text("instagram"),
+        youtube: text("youtube"),
+        editType: fd.getAll("edit-type"),
+        reelLength: fd.getAll("reel-length"),
+        projectNotes: text("project-notes"),
+        source: fd.getAll("source"),
+        materialsLink: text("materials-link"),
+        sourceNotes: text("source-notes"),
+        quantity: text("quantity"),
+        cadence: text("cadence"),
+        outputNotes: text("output-notes"),
+        extras: fd.getAll("extras"),
+        editNotes: text("edit-notes"),
+        notes: text("notes"),
+      };
+    }
+
+    function buildMessage(d) {
+      const lines = ["היי ניקיטה, מילאתי את השאלון באתר, הנה הפרטים שלי:", ""];
+
+      if (d.name) lines.push(`שם: ${d.name}`);
+      if (d.contact) lines.push(`יצירת קשר: ${d.contact}`);
+      if (d.instagram) lines.push(`אינסטגרם: ${d.instagram}`);
+      if (d.youtube) lines.push(`יוטיוב: ${d.youtube}`);
+
+      if (d.editType.length || d.reelLength.length || d.projectNotes) {
         lines.push("");
-        lines.push(`הערות נוספות: ${data.notes}`);
+        if (d.editType.length) lines.push(`סוג עריכה: ${d.editType.join(" + ")}`);
+        if (d.reelLength.length) lines.push(`אורך רצוי: ${d.reelLength.join(" + ")}`);
+        if (d.projectNotes) lines.push(`על הפרויקט: ${d.projectNotes}`);
       }
+
+      if (d.source.length || d.materialsLink || d.sourceNotes) {
+        lines.push("");
+        if (d.source.length) lines.push(`מקור חומר הגלם: ${d.source.join(" + ")}`);
+        if (d.materialsLink) lines.push(`קישור לחומרים: ${d.materialsLink}`);
+        if (d.sourceNotes) lines.push(`על חומר הגלם: ${d.sourceNotes}`);
+      }
+
+      if (d.quantity || d.cadence || d.outputNotes) {
+        lines.push("");
+        if (d.quantity || d.cadence) {
+          lines.push(`תפוקה רצויה: ${[d.quantity && `${d.quantity} סרטונים`, d.cadence].filter(Boolean).join(" ")}`);
+        }
+        if (d.outputNotes) lines.push(`על התפוקה: ${d.outputNotes}`);
+      }
+
+      if (d.extras.length || d.editNotes) {
+        lines.push("");
+        if (d.extras.length) lines.push(`בעריכה: ${d.extras.join(", ")}`);
+        if (d.editNotes) lines.push(`עוד בעריכה: ${d.editNotes}`);
+      }
+
+      if (d.notes) {
+        lines.push("");
+        lines.push(`הערות נוספות: ${d.notes}`);
+      }
+
       return lines.join("\n");
+    }
+
+    function send() {
+      const message = buildMessage(collect());
+      window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      const missing = getMissing();
 
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        errorNote.hidden = false;
+      // Nothing missing, or they already saw the warning — just send.
+      if (missing.length === 0 || !warningBox.hidden) {
+        send();
         return;
       }
-      errorNote.hidden = true;
 
-      const fd = new FormData(form);
-      const data = {
-        name: fd.get("name")?.trim() || "",
-        contact: fd.get("contact")?.trim() || "",
-        instagram: fd.get("instagram")?.trim() || "",
-        youtube: fd.get("youtube")?.trim() || "",
-        "edit-type": fd.get("edit-type") || "",
-        "reel-length": fd.get("reel-length") || "",
-        source: fd.get("source") || "",
-        "materials-link": fd.get("materials-link")?.trim() || "",
-        quantity: fd.get("quantity") || "",
-        cadence: fd.get("cadence") || "",
-        extras: fd.getAll("extras"),
-        notes: fd.get("notes")?.trim() || "",
-      };
-
-      const message = buildMessage(data);
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.location.href = url;
+      warningList.innerHTML = "";
+      missing.forEach((label) => {
+        const li = document.createElement("li");
+        li.textContent = label;
+        warningList.appendChild(li);
+      });
+      warningBox.hidden = false;
+      warningBox.scrollIntoView({ behavior: "smooth", block: "center" });
     });
+
+    warningSend.addEventListener("click", send);
   </script>
 
 </body>
