@@ -1,78 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Video Editor</title>
-  <meta name="description" content="Video editor specializing in turning long-form content into scroll-stopping short-form reels and clips." />
+  <title>ניקיטה — עורך וידאו</title>
+  <meta name="description" content="ניקיטה, עורך וידאו המתמחה בהפיכת תוכן ארוך לקליפים קצרים שמושכים צפיות ברילס, שורטס וטיקטוק." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <!-- ============================================================
+       TOP BAR — logo mark + pill nav.
+       - The logo mark is a generic abstract SVG, not tied to your name.
+         Swap it for your own monogram/logo if you have one, or delete it.
+       - Nav labels: פרופיל (Profile) / עבודות (Work) / צור קשר (Contact)
+  ============================================================= -->
+  <div class="topbar">
+    <a href="#" class="logo-mark" aria-label="בית">
+      <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+        <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 11L22 16L13 21V11Z" fill="currentColor"/>
+      </svg>
+    </a>
+    <nav class="pill-nav" aria-label="ניווט ראשי">
+      <a href="#about">פרופיל</a>
+      <a href="#work">עבודות</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+  </div>
+
+  <!-- ============================================================
        HERO SECTION
-       - Replace "Your Name" below with your actual name.
-       - Replace the tagline with a one-line description if you want.
+       - "תיק עבודות 2026" and the subtitle are stylistic title-card text,
+         not your name — your name appears in the About section below.
+         Edit both lines freely, or replace with your own title.
        - Photo: swap the .photo-placeholder <div> for an <img> tag.
          Example:
-         <img src="assets/photo.jpg" alt="Your Name" class="photo" />
+         <img src="assets/photo.jpg" alt="ניקיטה" class="photo" />
          Then delete the .photo-placeholder div entirely.
   ============================================================= -->
   <header class="hero">
-    <div class="photo-placeholder" aria-hidden="true">
-      <span>Your Photo</span>
-      <span class="photo-placeholder-sub">(square image, min 600×600px)</span>
+    <div class="hero-text">
+      <p class="kicker">תיק עבודות 2026</p>
+      <h1>עורך<br />תוכן</h1>
+      <p class="hero-subtitle">מומחה לתוכן קצר</p>
     </div>
-    <h1>Your Name</h1>
-    <p class="tagline">Video Editor — Short-Form Content Specialist</p>
+    <div class="hero-visual">
+      <div class="visual-gradient" aria-hidden="true"></div>
+      <img src="assets/photo.jpg" alt="ניקיטה" class="photo" />
+    </div>
   </header>
 
   <main>
 
     <!-- ============================================================
-         ABOUT / BIO SECTION
-         - Replace the paragraph below with your real bio (2–4 sentences
-           is plenty for a one-pager). Keep it in your own voice.
+         ABOUT SECTION
+         - Name, bio, and photo are filled in with real content already.
+         - SOFTWARE SKILLS ("תוכנות עריכה"): edit the badge list to match
+           your real toolkit. Product names are left in English/Latin,
+           which is standard practice even on Hebrew sites.
+         - EXPERIENCE ("ניסיון"): still a placeholder — [XX+] / [XXM+] are
+           meant to be filled in later with real video-count/view stats.
+         - Education and Languages sections were removed at Nik's request.
     ============================================================= -->
-    <section class="section" id="about">
-      <h2>About</h2>
-      <p class="bio-placeholder">
-        [Placeholder bio — replace this with a couple of sentences about who you are,
-        your background in video editing, and what drives your work. Keep it short,
-        personal, and easy to skim. This text is a placeholder — swap it out before
-        sending this site to anyone.]
-      </p>
+    <section class="section about" id="about">
+      <p class="kicker">שלום, אני</p>
+      <h2 class="name-heading">ניקיטה</h2>
+
+      <div class="about-grid">
+        <img src="assets/photo.jpg" alt="ניקיטה" class="about-photo" />
+
+        <div class="about-content">
+          <h3 class="label">עליי</h3>
+          <p class="bio">
+            היי! אני ניקיטה, בקצרה אפשר ניק. אני הופך תוכן ארוך לקטעים קצרים
+            וקולעים — לתפוס את הצופה במשפט חזק ולהחזיק אותו עם עריכת סאונד
+            ווידאו איכותית, זה הקטע שלי. מעבר לעריכה, אני קצת אובססיבי לגבי
+            הפרטים הקטנים — הקאט המדויק, הטיימינג של הכתובית, הרגע הנכון
+            להכניס את המוזיקה. זה מה שהופך קליפ טוב לקליפ שלא מפסיקים לצפות בו.
+          </p>
+
+          <h3 class="label">תוכנות עריכה</h3>
+          <ul class="badge-row">
+            <li class="badge">Premiere Pro</li>
+            <li class="badge">After Effects</li>
+            <li class="badge">CapCut</li>
+          </ul>
+
+          <div class="stat-col">
+            <h3 class="label">ניסיון</h3>
+            <ul class="stat-list">
+              <li><span class="stat-year">[XX+]</span> סרטונים שנערכו</li>
+              <li><span class="stat-year">[XXM+]</span> צפיות שנוצרו</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============================================================
-         SPECIALTY / SERVICE SECTION — this is the real, finished copy.
-         Edit freely, but this section is written to sell your core
-         service and doesn't need placeholder treatment.
+         WORK / SPECIALTY SECTION — the pitch copy below is finished,
+         real copy (not a placeholder). The first tile in the grid below
+         is a real edited clip; the other five are still placeholder
+         tiles — swap each one for a real thumbnail image or video once
+         you have edits to show, following the same pattern as the first:
+         <video class="thumb thumb-video" src="assets/reel-02.mp4"
+                poster="assets/reel-02-poster.jpg" preload="metadata"
+                controls playsinline></video>
     ============================================================= -->
-    <section class="section section-highlight" id="specialty">
-      <h2>What I Deliver</h2>
+    <section class="section work" id="work">
+      <p class="kicker">מה אני מספק</p>
       <p class="lede">
-        I turn long-form video into short-form content that performs — clean,
-        fast-paced clips built for TikTok, Reels, and Shorts.
+        אני הופך תוכן וידאו ארוך לתוכן קצר שעובד — קליפים חדים וקצביים,
+        בנויים במיוחד לטיקטוק, רילס ושורטס.
       </p>
       <p>
-        Long-form content is full of moments that never get seen — the sharp
-        one-liner buried at minute 42, the reaction that would stop a scroll,
-        the story arc that's already there if someone knows where to cut it.
-        That's the work: watching hours of footage, finding what's actually
-        worth watching, and packaging it into something built for how people
-        watch video today.
+        תוכן ארוך מלא ברגעים שאף אחד לא רואה — המשפט החד שקבור בדקה ה-42,
+        הריאקציה שהייתה עוצרת גלילה, קו העלילה שכבר קיים אם יודעים איפה
+        לחתוך. זו העבודה: לצפות בשעות של חומר גלם, למצוא את מה שבאמת שווה
+        צפייה, ולארוז את זה לפורמט שמתאים לאופן שבו צופים בווידאו היום.
       </p>
       <ul class="capabilities">
-        <li>Sourcing the strongest moments from long-form footage — podcasts, streams, interviews, vlogs</li>
-        <li>Cutting for retention: pacing, hooks in the first second, no dead air</li>
-        <li>Captions, framing, and formatting native to each platform</li>
-        <li>Fast turnaround, so content stays timely</li>
+        <li>איתור הרגעים החזקים ביותר מתוך חומר גלם ארוך — פודקאסטים, שידורים חיים, ראיונות, ולוגים</li>
+        <li>עריכה לשימור צפייה: קצב נכון, הוק בשנייה הראשונה, בלי רגעים מתים</li>
+        <li>כתוביות, מסגור ועיצוב מותאמים לכל פלטפורמה</li>
+        <li>זמן אספקה מהיר, כדי שהתוכן יישאר רלוונטי</li>
       </ul>
       <p>
-        If you've got long-form content sitting unused, that's raw material —
-        I'll help you turn it into a steady stream of short-form clips.
+        אם יש לך תוכן ארוך שיושב בלי שימוש, זה חומר גלם — אני אעזור לך
+        להפוך אותו לזרם קבוע של קליפים קצרים.
       </p>
+
+      <h3 class="label work-grid-label">עבודות אחרונות</h3>
+      <div class="thumb-grid">
+        <video class="thumb thumb-video" src="assets/reel-01.mp4" poster="assets/reel-01-poster.jpg" preload="metadata" controls playsinline></video>
+        <div class="thumb" aria-hidden="true"><span>רילס 02</span></div>
+        <div class="thumb" aria-hidden="true"><span>רילס 03</span></div>
+        <div class="thumb" aria-hidden="true"><span>רילס 04</span></div>
+        <div class="thumb" aria-hidden="true"><span>רילס 05</span></div>
+        <div class="thumb" aria-hidden="true"><span>רילס 06</span></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PRICING SECTION — all tiers, prices, and line items below are
+         placeholders. Replace with your real packages before sending
+         this site to anyone. Delete the "הכי פופולרי" tag on the
+         Standard card if you don't want to highlight a tier.
+    ============================================================= -->
+    <section class="section pricing" id="pricing">
+      <h2 class="section-title">תמחור</h2>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>בסיסי</h3>
+          <p class="price"><span class="price-amount">[149] ₪</span> <span class="price-period">לפרויקט</span></p>
+          <ul class="price-items">
+            <li><span>עד 5 קליפים קצרים</span><span>כלול</span></li>
+            <li><span>כתוביות</span><span>כלול</span></li>
+            <li><span>זמן אספקה</span><span>3–5 ימים</span></li>
+          </ul>
+          <hr />
+          <p class="price-note">[הערה לדוגמה — למשל: "הכי טוב לבדיקת הפורמט"]</p>
+          <a class="price-cta" href="#contact">בואו נתחיל</a>
+        </div>
+
+        <div class="price-card price-card-featured">
+          <p class="price-tag">הכי פופולרי</p>
+          <h3>סטנדרט</h3>
+          <p class="price"><span class="price-amount">[349] ₪</span> <span class="price-period">לחודש</span></p>
+          <ul class="price-items">
+            <li><span>עד 15 קליפים קצרים</span><span>כלול</span></li>
+            <li><span>כתוביות</span><span>כלול</span></li>
+            <li><span>עיצוב מותאם לפלטפורמה</span><span>כלול</span></li>
+            <li><span>זמן אספקה</span><span>48–72 שעות</span></li>
+          </ul>
+          <hr />
+          <p class="price-note">[הערה לדוגמה — למשל: "הכי פופולרי ליוצרים שמפרסמים כל שבוע"]</p>
+          <a class="price-cta" href="#contact">בואו נתחיל</a>
+        </div>
+
+        <div class="price-card">
+          <h3>פרו</h3>
+          <p class="price"><span class="price-amount">בהתאמה</span> <span class="price-period">אישית</span></p>
+          <ul class="price-items">
+            <li><span>קליפים ללא הגבלה</span><span>כלול</span></li>
+            <li><span>זמן אספקה מועדף</span><span>24–48 שעות</span></li>
+            <li><span>עורך אישי</span><span>כלול</span></li>
+            <li><span>שיחת אסטרטגיה</span><span>חודשי</span></li>
+          </ul>
+          <hr />
+          <p class="price-note">[הערה לדוגמה — למשל: "לערוצים שמגדילים קצב פרסום קבוע"]</p>
+          <a class="price-cta" href="#contact">לקביעת שיחה</a>
+        </div>
+      </div>
+
+      <div class="dots" aria-hidden="true">
+        <span class="dot dot-active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         REVIEWS SECTION — all names, quotes, and avatars are
+         placeholders. Replace with real client testimonials before
+         sending this site to anyone. Remove a card if you only have
+         one or two real reviews to show.
+    ============================================================= -->
+    <section class="section reviews" id="reviews">
+      <h2 class="section-title">המלצות</h2>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="avatar-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <p class="review-name">[שם הלקוח]</p>
+          <p class="review-quote">"[המלצה לדוגמה — יש להחליף בציטוט אמיתי על זמן אספקה, איכות או תוצאות.]"</p>
+          <span class="read-more">לקריאה נוספת ←</span>
+        </div>
+
+        <div class="review-card">
+          <div class="avatar-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <p class="review-name">[שם הלקוח]</p>
+          <p class="review-quote">"[המלצה לדוגמה — יש להחליף בציטוט אמיתי על זמן אספקה, איכות או תוצאות.]"</p>
+          <span class="read-more">לקריאה נוספת ←</span>
+        </div>
+
+        <div class="review-card">
+          <div class="avatar-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <p class="review-name">[שם הלקוח]</p>
+          <p class="review-quote">"[המלצה לדוגמה — יש להחליף בציטוט אמיתי על זמן אספקה, איכות או תוצאות.]"</p>
+          <span class="read-more">לקריאה נוספת ←</span>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -80,14 +249,19 @@
   <!-- ============================================================
        FOOTER / CONTACT
        - Replace the email and links below with your real contact info.
-       - Remove any link row you don't want (YouTube, Instagram, etc).
+       - Circular photo: reuse your photo file again here.
+       - Social links: uncomment the ones you want, fill in real URLs.
+         Brand names (Instagram/TikTok/YouTube) are left untranslated,
+         which is standard practice.
   ============================================================= -->
-  <footer class="footer">
-    <p>Want to work together?</p>
+  <footer class="footer" id="contact">
+    <img src="assets/photo.jpg" alt="ניקיטה" class="footer-photo" />
+    <p class="footer-line">בואו נהפוך את התוכן הארוך שלך ללהיט הקצר הבא.</p>
     <a class="contact-link" href="mailto:your@email.com">your@email.com</a>
-    <nav class="social-links" aria-label="Social links">
-      <!-- <a href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube</a> -->
+    <nav class="social-links" aria-label="קישורים לרשתות חברתיות">
       <!-- <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a> -->
+      <!-- <a href="https://tiktok.com/@yourhandle" target="_blank" rel="noopener">TikTok</a> -->
+      <!-- <a href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube</a> -->
     </nav>
   </footer>
 

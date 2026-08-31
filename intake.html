@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שאלון לקוחות — ניקיטה</title>
+  <meta name="description" content="שאלון קצר להתחלת פרויקט עריכה." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="intake.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       CLIENT INTAKE FORM — standalone page, not linked from the main
+       site nav. Share the URL directly with clients.
+       - WHATSAPP_NUMBER (in the <script> at the bottom) is set to
+         Nik's real number. If it ever changes, it needs updating there
+         — international format, country code, no leading 0, no + .
+  ============================================================= -->
+
+  <main class="intake">
+    <div class="intake-intro">
+      <p class="kicker">שאלון לקוחות חדשים</p>
+      <h1>בואו נכיר את הפרויקט שלכם</h1>
+      <p class="intake-lede">כמה שאלות קצרות שיעזרו לי להבין בדיוק מה אתם צריכים ולתת לכם הצעה מדויקת. לוקח בערך 2 דקות.</p>
+    </div>
+
+    <form id="intake-form" class="intake-form" novalidate>
+
+      <fieldset class="intake-section">
+        <legend class="label">פרטי התקשרות</legend>
+
+        <div class="field">
+          <label for="name">שם מלא <span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="לדוגמה: רונה כהן" required />
+        </div>
+
+        <div class="field">
+          <label for="contact">איך הכי נוח ליצור איתכם קשר? <span class="req">*</span></label>
+          <input type="text" id="contact" name="contact" placeholder="מספר וואטסאפ או אימייל" required />
+        </div>
+      </fieldset>
+
+      <fieldset class="intake-section">
+        <legend class="label">הפלטפורמות שלכם <span class="opt">(אופציונלי, אפשר לדלג)</span></legend>
+
+        <div class="field">
+          <label for="instagram">קישור לעמוד האינסטגרם</label>
+          <input type="text" id="instagram" name="instagram" placeholder="https://instagram.com/..." />
+        </div>
+
+        <div class="field">
+          <label for="youtube">קישור לערוץ היוטיוב</label>
+          <input type="text" id="youtube" name="youtube" placeholder="https://youtube.com/..." />
+        </div>
+      </fieldset>
+
+      <fieldset class="intake-section">
+        <legend class="label">סוג הפרויקט</legend>
+
+        <div class="field">
+          <p class="field-label">איזה סוג עריכה מעניין אתכם? <span class="req">*</span></p>
+          <label class="radio-option">
+            <input type="radio" name="edit-type" value="עריכת יוטיוב" required />
+            <span>עריכת יוטיוב (וידאו ארוך)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="edit-type" value="עריכת רילז / שורטס" required />
+            <span>עריכת רילז / שורטס (תוכן קצר)</span>
+          </label>
+        </div>
+
+        <div class="field field-conditional" id="reel-length-field" hidden>
+          <p class="field-label">אורך הרילס הרצוי <span class="req">*</span></p>
+          <label class="radio-option">
+            <input type="radio" name="reel-length" value="עד דקה" />
+            <span>עד דקה</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="reel-length" value="דקה עד 3 דקות" />
+            <span>דקה עד 3 דקות</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="intake-section">
+        <legend class="label">חומר הגלם</legend>
+
+        <div class="field">
+          <p class="field-label">מאיפה מגיע חומר הגלם? <span class="req">*</span></p>
+          <label class="radio-option">
+            <input type="radio" name="source" value="צילום ישיר מהטלפון" required />
+            <span>צילום ישיר מהטלפון — מדברים ישר למצלמה, ברור ופשוט</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="source" value="סרטון ארוך שצריך לחלץ ממנו רגעים" required />
+            <span>סרטון ארוך שצריך לחלץ ממנו רגעים — למשל הופעה, הרצאה או פודקאסט</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="materials-link">קישור לחומרי גלם, אם כבר יש <span class="opt">(אופציונלי)</span></label>
+          <input type="text" id="materials-link" name="materials-link" placeholder="Google Drive, WeTransfer וכו'" />
+        </div>
+      </fieldset>
+
+      <fieldset class="intake-section">
+        <legend class="label">תפוקה רצויה</legend>
+
+        <div class="field field-inline">
+          <div>
+            <label for="quantity">כמה סרטונים תרצו? <span class="req">*</span></label>
+            <input type="number" id="quantity" name="quantity" min="1" placeholder="לדוגמה: 4" required />
+          </div>
+          <div>
+            <label for="cadence">תדירות <span class="req">*</span></label>
+            <select id="cadence" name="cadence" required>
+              <option value="" disabled selected>בחרו תדירות</option>
+              <option value="ביום">ביום</option>
+              <option value="בשבוע">בשבוע</option>
+              <option value="בחודש">בחודש</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="intake-section">
+        <legend class="label">מה תרצו שיהיה בעריכה? <span class="opt">(אופציונלי, אפשר לבחור כמה שרוצים)</span></legend>
+
+        <label class="checkbox-option">
+          <input type="checkbox" name="extras" value="כתוביות" />
+          <span>כתוביות</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" name="extras" value="מוזיקה" />
+          <span>מוזיקה</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" name="extras" value="אפקטי סאונד" />
+          <span>אפקטי סאונד</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="intake-section">
+        <legend class="label">עוד משהו? <span class="opt">(אופציונלי)</span></legend>
+        <div class="field">
+          <textarea id="notes" name="notes" rows="4" placeholder="כל מידע נוסף שיעזור לי להבין את הפרויקט..."></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="intake-submit">שליחה בוואטסאפ</button>
+      <p class="intake-note" id="intake-error" hidden>נא למלא את כל שדות החובה המסומנים ב־*.</p>
+    </form>
+  </main>
+
+  <script>
+    // TODO: replace with your real WhatsApp number — country code + number,
+    // no leading 0, no + or spaces or dashes. Example: 972501234567
+    const WHATSAPP_NUMBER = "972584226979";
+
+    const form = document.getElementById("intake-form");
+    const editTypeRadios = form.querySelectorAll('input[name="edit-type"]');
+    const reelLengthField = document.getElementById("reel-length-field");
+    const reelLengthRadios = form.querySelectorAll('input[name="reel-length"]');
+    const errorNote = document.getElementById("intake-error");
+
+    function isReelsSelected() {
+      return [...editTypeRadios].some((r) => r.checked && r.value === "עריכת רילז / שורטס");
+    }
+
+    function syncReelLengthField() {
+      const show = isReelsSelected();
+      reelLengthField.hidden = !show;
+      reelLengthRadios.forEach((r) => { r.required = show; });
+      if (!show) reelLengthRadios.forEach((r) => { r.checked = false; });
+    }
+
+    editTypeRadios.forEach((r) => r.addEventListener("change", syncReelLengthField));
+    syncReelLengthField();
+
+    function buildMessage(data) {
+      const lines = [];
+      lines.push("היי ניקיטה, מילאתי את השאלון באתר, הנה הפרטים שלי:");
+      lines.push("");
+      lines.push(`שם: ${data.name}`);
+      lines.push(`יצירת קשר: ${data.contact}`);
+      if (data.instagram) lines.push(`אינסטגרם: ${data.instagram}`);
+      if (data.youtube) lines.push(`יוטיוב: ${data.youtube}`);
+      lines.push("");
+      lines.push(`סוג עריכה: ${data["edit-type"]}`);
+      if (data["reel-length"]) lines.push(`אורך רצוי: ${data["reel-length"]}`);
+      lines.push("");
+      lines.push(`מקור חומר הגלם: ${data.source}`);
+      if (data["materials-link"]) lines.push(`קישור לחומרים: ${data["materials-link"]}`);
+      lines.push("");
+      lines.push(`תפוקה רצויה: ${data.quantity} סרטונים ${data.cadence}`);
+      if (data.extras && data.extras.length) lines.push(`בעריכה: ${data.extras.join(", ")}`);
+      if (data.notes) {
+        lines.push("");
+        lines.push(`הערות נוספות: ${data.notes}`);
+      }
+      return lines.join("\n");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        errorNote.hidden = false;
+        return;
+      }
+      errorNote.hidden = true;
+
+      const fd = new FormData(form);
+      const data = {
+        name: fd.get("name")?.trim() || "",
+        contact: fd.get("contact")?.trim() || "",
+        instagram: fd.get("instagram")?.trim() || "",
+        youtube: fd.get("youtube")?.trim() || "",
+        "edit-type": fd.get("edit-type") || "",
+        "reel-length": fd.get("reel-length") || "",
+        source: fd.get("source") || "",
+        "materials-link": fd.get("materials-link")?.trim() || "",
+        quantity: fd.get("quantity") || "",
+        cadence: fd.get("cadence") || "",
+        extras: fd.getAll("extras"),
+        notes: fd.get("notes")?.trim() || "",
+      };
+
+      const message = buildMessage(data);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    });
+  </script>
+
+</body>
+</html>
