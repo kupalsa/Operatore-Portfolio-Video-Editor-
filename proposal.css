@@ -47,9 +47,20 @@ main.pr-main,
 }
 
 .pr-hero-by {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0 0 36px;
   font-size: 14px;
   color: var(--color-muted);
+}
+
+.pr-avatar-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
 }
 
 .pr-stats {
@@ -672,7 +683,7 @@ main.pr-main .section:first-child {
 
 .pr-gear {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin-top: 28px;
 }
@@ -701,7 +712,7 @@ main.pr-main .section:first-child {
 }
 
 .pr-gear-card-wide {
-  grid-column: span 2;
+  grid-column: 1 / -1;
 }
 
 .pr-phones {
@@ -808,6 +819,49 @@ main.pr-main .section:first-child {
   text-decoration: none;
 }
 
+.pr-avatar-lg {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(79, 195, 247, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.pr-footer-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pr-button-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-bg-raised);
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pr-button-ghost:hover {
+  background: var(--color-bg-raised-2);
+}
+
+.pr-footer-note {
+  margin: 16px auto 0;
+  max-width: 46ch;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
 .pr-sig {
   margin: 28px 0 0;
   font-size: 14px;
@@ -882,9 +936,5 @@ main.pr-main .section:first-child {
   .pr-week,
   .pr-gear {
     grid-template-columns: 1fr;
-  }
-
-  .pr-gear-card-wide {
-    grid-column: auto;
   }
 }
