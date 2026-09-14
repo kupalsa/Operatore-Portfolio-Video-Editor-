@@ -446,6 +446,61 @@ main.pr-main .section:first-child {
   font-weight: 900;
 }
 
+/* Trial week — the first offer on the table, so it leads the pricing section. */
+.pr-trial {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 28px;
+  border: 1px solid var(--color-accent);
+  border-radius: 22px;
+  background: linear-gradient(160deg, #1c4a75, var(--color-bg-raised) 65%);
+  box-shadow: 0 0 48px rgba(33, 150, 243, 0.25);
+}
+
+.pr-trial h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.pr-trial .price {
+  margin: 0 0 12px;
+}
+
+.pr-trial .price-amount {
+  font-size: 44px;
+}
+
+.section .pr-trial-goal {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.pr-trial-list {
+  margin: 0;
+}
+
+.pr-trial-list li {
+  font-size: 15px;
+}
+
+.pr-trial-list li:first-child {
+  border-top: none;
+}
+
+.pr-subtitle + .pr-pricing {
+  margin-top: 0;
+}
+
+.pr-stat-featured {
+  border-color: var(--color-accent);
+  background: linear-gradient(160deg, #1c4a75, var(--color-bg-raised) 70%);
+}
+
 /* ---------- Workflow ---------- */
 
 .pr-flow {
@@ -717,8 +772,13 @@ main.pr-main .section:first-child {
   }
 
   .pr-brand,
-  .pr-review {
+  .pr-review,
+  .pr-trial {
     grid-template-columns: 1fr;
+  }
+
+  .pr-trial {
+    gap: 16px;
   }
 
   .pr-mini-steps,
