@@ -687,6 +687,47 @@ main.pr-main .section:first-child {
   color: var(--color-text);
 }
 
+.pr-gear-card-wide {
+  grid-column: span 2;
+}
+
+.pr-phones {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.pr-phones li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.pr-phones li:first-child {
+  border-top: none;
+}
+
+.pr-phones li > span:first-child {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.pr-phones em {
+  margin-inline-start: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(79, 195, 247, 0.14);
+  color: var(--color-accent-2);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+
 /* ---------- Summary ---------- */
 
 .pr-table-wrap {
@@ -829,5 +870,9 @@ main.pr-main .section:first-child {
   .pr-week,
   .pr-gear {
     grid-template-columns: 1fr;
+  }
+
+  .pr-gear-card-wide {
+    grid-column: auto;
   }
 }
