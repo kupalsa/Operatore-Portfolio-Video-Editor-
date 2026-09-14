@@ -474,6 +474,30 @@ main.pr-main .section:first-child {
   font-size: 44px;
 }
 
+.pr-was,
+.pr-was-inline {
+  color: var(--color-muted);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
+.pr-was {
+  margin-inline-end: 8px;
+  font-size: 24px;
+}
+
+.pr-was-inline {
+  margin-inline-start: 8px;
+  font-size: 14px;
+}
+
+.section .pr-trial-save {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-accent-2);
+}
+
 .section .pr-trial-goal {
   margin: 0;
   font-size: 15px;
@@ -591,13 +615,6 @@ main.pr-main .section:first-child {
   color: var(--color-accent-2);
 }
 
-.pr-review {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 28px;
-  align-items: start;
-}
-
 .pr-steps {
   list-style: none;
   counter-reset: step;
@@ -649,10 +666,6 @@ main.pr-main .section:first-child {
   margin: 0;
   font-size: 14px;
   color: var(--color-muted);
-}
-
-.section .pr-review .pr-callout {
-  margin-top: 0;
 }
 
 /* ---------- Gear ---------- */
@@ -813,7 +826,6 @@ main.pr-main .section:first-child {
   }
 
   .pr-brand,
-  .pr-review,
   .pr-trial {
     grid-template-columns: 1fr;
   }
