@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>הצעת שירות | Operatore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="proposal.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PROPOSAL VIEWER.
+       The whole offer is encoded in the link's hash, so this page
+       has no data of its own — build links in builder.html.
+  ============================================================= -->
+
+  <div class="topbar">
+    <a href="./" class="logo-mark" aria-label="Operatore">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 11L22 16L13 21V11Z" fill="currentColor"/>
+      </svg>
+      <span>Operat<b>ore</b></span>
+    </a>
+    <p class="pr-doc-pill" id="doc-pill">הצעת שירות</p>
+  </div>
+
+  <header class="pr-hero">
+    <p class="kicker" id="p-title">הצעת שירות</p>
+    <h1 id="p-client">&nbsp;</h1>
+    <p class="pr-hero-sub" id="p-subtitle" hidden></p>
+    <p class="pr-hero-by"><img class="pr-avatar-sm" src="assets/nik-portrait.jpg" alt="" width="36" height="36" />הוכן על ידי ניקיטה קורבטוב · Operatore</p>
+    <div class="pr-stats" id="p-stats" hidden></div>
+  </header>
+
+  <nav class="pr-nav" id="p-nav" aria-label="ניווט בהצעה" hidden>
+    <div class="pr-nav-inner" id="p-nav-inner"></div>
+  </nav>
+
+  <main class="pr-main" id="p-main"></main>
+
+  <footer class="pr-footer" id="p-footer" hidden>
+    <img class="pr-avatar-lg" src="assets/nik-portrait.jpg" alt="ניקיטה קורבטוב" width="112" height="112" loading="lazy" />
+    <h2 id="p-closing">נתחיל?</h2>
+    <div class="pr-footer-actions" id="p-actions"></div>
+    <p class="pr-footer-note" id="p-client-note" hidden>אם ממשיכים — בעמוד הלקוח מעלים חומר גלם ורואים בכל רגע איפה עומד כל פרויקט.</p>
+    <p class="pr-sig"><strong>ניקיטה קורבטוב</strong> · Operatore · עריכת וידאו</p>
+  </footer>
+
+  <div class="pr-empty" id="p-empty" hidden>
+    <h1>אין כאן הצעה עדיין</h1>
+    <p>הקישור הזה לא מכיל נתוני הצעה. אפשר ליצור הצעה חדשה בכלי הבנייה.</p>
+    <a class="btn btn-primary" href="builder.html">יצירת הצעה</a>
+  </div>
+
+  <script src="proposal-data.js"></script>
+  <script>
+    const el = (tag, options = {}) => {
+      const node = document.createElement(tag);
+      if (options.text !== undefined) node.textContent = options.text;
+      if (options.className) node.className = options.className;
+      if (options.attrs) Object.entries(options.attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      return node;
+    };
+
+    const pad = (n) => String(n).padStart(2, '0');
+
+    function sectionShell(index, kicker, title) {
+      const section = el('section', { className: 'section', attrs: { id: `sec-${index}` } });
+      section.append(el('p', { className: 'kicker', text: `${pad(index)} · ${kicker}` }));
+      if (title) section.append(el('h2', { className: 'pr-title', text: title }));
+      return section;
+    }
+
+    function renderItem(block, index) {
+      const section = sectionShell(index, 'שירות', block.t || 'שירות');
+      if (block.d) section.append(el('p', { className: 'pr-lead', text: block.d }));
+
+      const card = el('div', { className: `price-card${block.hl ? ' price-card-featured' : ''} pr-offer-card` });
+      if (block.hl) card.append(el('p', { className: 'price-tag', text: 'מומלץ' }));
+      card.append(el('h3', { text: block.t || '' }));
+
+      if (block.p || block.u) {
+        const price = el('p', { className: 'price' });
+        if (block.p) price.append(el('span', { className: 'price-amount', text: block.p }));
+        if (block.u) price.append(document.createTextNode(' '), el('span', { className: 'price-period', text: block.u }));
+        card.append(price);
+      }
+
+      const features = Array.isArray(block.f) ? block.f.filter(Boolean) : [];
+      if (features.length) {
+        const list = el('ul', { className: 'pr-price-list' });
+        features.forEach((feature) => list.append(el('li', { text: feature })));
+        card.append(list);
+      }
+      if (block.n) card.append(el('p', { className: 'price-note', text: block.n }));
+      section.append(card);
+      return section;
+    }
+
+    function renderText(block, index) {
+      const section = sectionShell(index, 'פרטים', block.t || '');
+      linesToList(block.body).forEach((line) => {
+        section.append(el('p', { className: 'pr-lead', text: line }));
+      });
+      if (block.n) section.append(el('p', { className: 'pr-callout', text: block.n }));
+      return section;
+    }
+
+    function renderStd(block, index) {
+      const std = STD_BLOCKS[block.id];
+      if (!std) return null;
+      const data = std.render;
+      const section = sectionShell(index, std.label, data.title);
+
+      if (data.lead) section.append(el('p', { className: 'pr-lead', text: data.lead }));
+
+      if (data.checks) {
+        const list = el('ul', { className: 'pr-checks' });
+        data.checks.forEach((check) => {
+          const item = el('li');
+          item.append(el('span', { className: 'pr-check', text: '✓', attrs: { 'aria-hidden': 'true' } }), document.createTextNode(check));
+          list.append(item);
+        });
+        section.append(list);
+      }
+
+      if (data.track) {
+        const figure = el('figure', { className: 'pr-broll' });
+        const track = el('div', { className: 'pr-track' });
+        data.track.forEach((segment) => {
+          const seg = el('div', { className: `pr-seg ${segment.highlight ? 'pr-seg-broll' : 'pr-seg-main'}` });
+          seg.append(el('span', { className: 'pr-seg-kind', text: segment.kind }), el('span', { text: segment.text }));
+          track.append(seg);
+        });
+        figure.append(track);
+        if (data.caption) figure.append(el('figcaption', { text: data.caption }));
+        section.append(figure);
+      }
+
+      if (data.steps) {
+        const list = el('ol', { className: 'pr-flow' });
+        data.steps.forEach((step, i) => {
+          const item = el('li');
+          item.append(
+            el('span', { className: 'pr-flow-num', text: String(i + 1) }),
+            el('h3', { text: step.title }),
+            el('p', { text: step.text })
+          );
+          list.append(item);
+        });
+        section.append(list);
+      }
+
+      if (data.cards) {
+        const grid = el('div', { className: 'pr-gear' });
+        data.cards.forEach((card) => {
+          const box = el('div', { className: 'pr-gear-card' });
+          box.append(el('h3', { text: card.title }), el('p', { text: card.text }));
+          grid.append(box);
+        });
+        section.append(grid);
+      }
+
+      return section;
+    }
+
+    function renderSummary(items, index) {
+      const section = sectionShell(index, 'סיכום', 'המספרים בקצרה');
+      const wrap = el('div', { className: 'pr-table-wrap' });
+      const table = el('table', { className: 'pr-table' });
+
+      const head = el('tr');
+      head.append(el('th', { text: 'שירות', attrs: { scope: 'col' } }), el('th', { text: 'מחיר', attrs: { scope: 'col' } }));
+      const thead = el('thead');
+      thead.append(head);
+      table.append(thead);
+
+      const body = el('tbody');
+      items.forEach((item) => {
+        const row = el('tr');
+        row.append(el('td', { text: item.t || '' }), el('td', { className: 'pr-num', text: [item.p, item.u].filter(Boolean).join(' ') }));
+        body.append(row);
+      });
+      table.append(body);
+      wrap.append(table);
+      section.append(wrap);
+      return section;
+    }
+
+    function renderStats(items) {
+      // Highlighted services lead, the rest fill the row.
+      const priced = items.filter((item) => item.p);
+      const stats = [...priced.filter((item) => item.hl), ...priced.filter((item) => !item.hl)].slice(0, 4);
+      if (!stats.length) return;
+
+      const container = document.getElementById('p-stats');
+      container.replaceChildren(...stats.map((item, i) => {
+        const box = el('div', { className: `pr-stat${i === 0 ? ' pr-stat-featured' : ''}` });
+        box.append(el('span', { className: 'pr-stat-value', text: item.p }), el('span', { className: 'pr-stat-label', text: item.u || item.t || '' }));
+        return box;
+      }));
+      container.hidden = false;
+    }
+
+    function renderActions(data) {
+      const actions = document.getElementById('p-actions');
+      const phone = digitsOnly(data.whatsapp);
+      const nodes = [];
+
+      if (phone) {
+        const text = encodeURIComponent(`היי ניקיטה, קראתי את ההצעה${data.client ? ` (${data.client})` : ''}`);
+        nodes.push(el('a', {
+          className: 'pr-button',
+          text: 'שליחת הודעה בוואטסאפ',
+          attrs: { href: `https://wa.me/${phone}?text=${text}`, target: '_blank', rel: 'noopener' },
+        }));
+      }
+
+      const clientPage = safeUrl(data.clientPage);
+      if (clientPage) {
+        nodes.push(el('a', {
+          className: 'pr-button-ghost',
+          text: 'לעמוד הלקוח שלך',
+          attrs: { href: clientPage, target: '_blank', rel: 'noopener' },
+        }));
+        document.getElementById('p-client-note').hidden = false;
+      }
+
+      actions.replaceChildren(...nodes);
+    }
+
+    function render(data) {
+      document.title = `${data.client ? data.client + ' — ' : ''}הצעת שירות | Operatore`;
+      document.getElementById('doc-pill').textContent = ['הצעת שירות', data.date].filter(Boolean).join(' · ');
+      document.getElementById('p-title').textContent = data.title || 'הצעת שירות';
+      document.getElementById('p-client').textContent = data.client || 'הצעת שירות';
+
+      const subtitle = document.getElementById('p-subtitle');
+      subtitle.textContent = data.subtitle || '';
+      subtitle.hidden = !data.subtitle;
+
+      const items = data.blocks.filter((block) => block.k === 'item');
+      renderStats(items);
+
+      const main = document.getElementById('p-main');
+      const nav = document.getElementById('p-nav-inner');
+      const sections = [];
+      const navLinks = [];
+      let index = 0;
+
+      if (data.intro) {
+        const intro = el('section', { className: 'section pr-intro', attrs: { id: 'sec-intro' } });
+        linesToList(data.intro).forEach((line) => intro.append(el('p', { className: 'pr-lead', text: line })));
+        sections.push(intro);
+      }
+
+      data.blocks.forEach((block) => {
+        let section = null;
+        let label = '';
+        if (block.k === 'item') { index += 1; section = renderItem(block, index); label = block.t || 'שירות'; }
+        else if (block.k === 'text') { index += 1; section = renderText(block, index); label = block.t || 'פרטים'; }
+        else if (block.k === 'std') {
+          const std = STD_BLOCKS[block.id];
+          if (std) { index += 1; section = renderStd(block, index); label = std.label; }
+        }
+        if (!section) return;
+        sections.push(section);
+        navLinks.push({ href: `#sec-${index}`, label });
+      });
+
+      if (data.summary && items.length) {
+        index += 1;
+        sections.push(renderSummary(items, index));
+        navLinks.push({ href: `#sec-${index}`, label: 'סיכום' });
+      }
+
+      main.replaceChildren(...sections);
+
+      if (navLinks.length > 1) {
+        nav.replaceChildren(...navLinks.map((link) => el('a', { text: link.label, attrs: { href: link.href } })));
+        document.getElementById('p-nav').hidden = false;
+      }
+
+      document.getElementById('p-closing').textContent = data.closing || 'נתחיל?';
+      renderActions(data);
+      document.getElementById('p-footer').hidden = false;
+    }
+
+    function load() {
+      const match = location.hash.match(/p=([^&]+)/);
+      if (!match) {
+        document.getElementById('p-empty').hidden = false;
+        return;
+      }
+      try {
+        render(decodeProposal(match[1]));
+      } catch (err) {
+        console.error('Could not read the proposal from the link', err);
+        document.getElementById('p-empty').hidden = false;
+      }
+    }
+
+    load();
+    window.addEventListener('hashchange', () => location.reload());
+  </script>
+
+</body>
+</html>

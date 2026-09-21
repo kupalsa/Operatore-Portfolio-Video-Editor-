@@ -3,267 +3,279 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ניקיטה — עורך וידאו</title>
-  <meta name="description" content="ניקיטה, עורך וידאו המתמחה בהפיכת תוכן ארוך לקליפים קצרים שמושכים צפיות ברילס, שורטס וטיקטוק." />
+  <title>ניקיטה קורבטוב — עריכת רילסים ותוכן קצר | Operatore</title>
+  <meta name="description" content="עורך וידאו לתוכן קצר: הופך פודקאסטים, הרצאות וצילומי טלפון לרילסים מוכנים להעלאה. טיוטה ראשונה תוך יומיים עסקים, תיקונים דרך Frame.io." />
+  <meta property="og:title" content="ניקיטה קורבטוב — עריכת רילסים ותוכן קצר" />
+  <meta property="og:description" content="תוכן ארוך נכנס, רילסים שעוצרים גלילה יוצאים." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
 </head>
 <body>
 
   <!-- ============================================================
-       TOP BAR — logo mark + pill nav.
-       - The logo mark is a generic abstract SVG, not tied to your name.
-         Swap it for your own monogram/logo if you have one, or delete it.
-       - Nav labels: פרופיל (Profile) / עבודות (Work) / צור קשר (Contact)
+       HOME — Operatore (Nikita Kourbatov), Hebrew/RTL.
+       Prices here match the live offer: 150 ₪ a reel, 600 ₪ a week
+       for 4, 80 ₪ an hour for long-form pulls, 150 ₪ one-time for a
+       CTA end card. Keep them in sync with the proposal builder.
   ============================================================= -->
+
   <div class="topbar">
-    <a href="#" class="logo-mark" aria-label="בית">
-      <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+    <a href="./" class="logo-mark" aria-label="Operatore">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
         <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="2"/>
         <path d="M13 11L22 16L13 21V11Z" fill="currentColor"/>
       </svg>
+      <span>Operat<b>ore</b></span>
     </a>
-    <nav class="pill-nav" aria-label="ניווט ראשי">
-      <a href="#about">פרופיל</a>
+    <nav class="h-nav" aria-label="ניווט ראשי">
+      <a href="#services">שירותים</a>
+      <a href="#process">תהליך</a>
       <a href="#work">עבודות</a>
-      <a href="#contact">צור קשר</a>
+      <a href="#faq">שאלות</a>
+      <a class="h-nav-cta" href="https://wa.me/972584226979" target="_blank" rel="noopener">וואטסאפ</a>
     </nav>
   </div>
 
-  <!-- ============================================================
-       HERO SECTION
-       - "תיק עבודות 2026" and the subtitle are stylistic title-card text,
-         not your name — your name appears in the About section below.
-         Edit both lines freely, or replace with your own title.
-       - Photo: swap the .photo-placeholder <div> for an <img> tag.
-         Example:
-         <img src="assets/photo.jpg" alt="ניקיטה" class="photo" />
-         Then delete the .photo-placeholder div entirely.
-  ============================================================= -->
-  <header class="hero">
-    <div class="hero-text">
-      <p class="kicker">תיק עבודות 2026</p>
-      <h1>עורך<br />תוכן</h1>
-      <p class="hero-subtitle">מומחה לתוכן קצר</p>
+  <header class="h-hero">
+    <div>
+      <p class="kicker">עריכת וידאו · תוכן קצר</p>
+      <h1>תוכן ארוך נכנס.<br /><em>רילסים שעוצרים גלילה</em> יוצאים.</h1>
+      <p class="h-hero-lead">
+        אני ניקיטה — עורך וידאו שמתמחה בתוכן קצר. פודקאסט, הרצאה או צילום מהטלפון
+        הופכים אצלי לסדרת רילסים מוכנים להעלאה, עם כתוביות, סאונד נקי וקצב שמחזיק צפייה.
+      </p>
+      <div class="h-hero-actions">
+        <a class="btn btn-primary" href="https://wa.me/972584226979?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A7%D7%99%D7%98%D7%94%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A" target="_blank" rel="noopener">דברו איתי בוואטסאפ</a>
+        <a class="btn btn-ghost" href="intake.html">מילוי שאלון קצר · 2 דקות</a>
+      </div>
+      <ul class="h-chips">
+        <li><b>יומיים</b> לטיוטה ראשונה</li>
+        <li><b>3</b> סבבי תיקונים לכל ריל</li>
+        <li>רילס · שורטס · יוטיוב</li>
+      </ul>
     </div>
-    <div class="hero-visual">
-      <div class="visual-gradient" aria-hidden="true"></div>
-      <img src="assets/photo.jpg" alt="ניקיטה" class="photo" />
-    </div>
+
+    <figure class="h-portrait">
+      <img src="assets/nik-portrait.jpg" alt="ניקיטה קורבטוב" width="400" height="400" />
+      <figcaption>ניקיטה קורבטוב</figcaption>
+    </figure>
   </header>
 
   <main>
 
-    <!-- ============================================================
-         ABOUT SECTION
-         - Name, bio, and photo are filled in with real content already.
-         - SOFTWARE SKILLS ("תוכנות עריכה"): edit the badge list to match
-           your real toolkit. Product names are left in English/Latin,
-           which is standard practice even on Hebrew sites.
-         - EXPERIENCE ("ניסיון"): still a placeholder — [XX+] / [XXM+] are
-           meant to be filled in later with real video-count/view stats.
-         - Education and Languages sections were removed at Nik's request.
-    ============================================================= -->
-    <section class="section about" id="about">
-      <p class="kicker">שלום, אני</p>
-      <h2 class="name-heading">ניקיטה</h2>
-
-      <div class="about-grid">
-        <img src="assets/photo.jpg" alt="ניקיטה" class="about-photo" />
-
-        <div class="about-content">
-          <h3 class="label">עליי</h3>
-          <p class="bio">
-            היי! אני ניקיטה, בקצרה אפשר ניק. אני הופך תוכן ארוך לקטעים קצרים
-            וקולעים — לתפוס את הצופה במשפט חזק ולהחזיק אותו עם עריכת סאונד
-            ווידאו איכותית, זה הקטע שלי. מעבר לעריכה, אני קצת אובססיבי לגבי
-            הפרטים הקטנים — הקאט המדויק, הטיימינג של הכתובית, הרגע הנכון
-            להכניס את המוזיקה. זה מה שהופך קליפ טוב לקליפ שלא מפסיקים לצפות בו.
-          </p>
-
-          <h3 class="label">תוכנות עריכה</h3>
-          <ul class="badge-row">
-            <li class="badge">Premiere Pro</li>
-            <li class="badge">After Effects</li>
-            <li class="badge">CapCut</li>
-          </ul>
-
-          <div class="stat-col">
-            <h3 class="label">ניסיון</h3>
-            <ul class="stat-list">
-              <li><span class="stat-year">[XX+]</span> סרטונים שנערכו</li>
-              <li><span class="stat-year">[XXM+]</span> צפיות שנוצרו</li>
-            </ul>
-          </div>
-        </div>
+    <section class="section reveal" id="services">
+      <div class="h-head">
+        <p class="kicker">01 · שירותים</p>
+        <h2 class="section-title">מה אפשר להזמין</h2>
+        <p>שלוש דרכים לעבוד יחד — ריל בודד, חבילה שבועית קבועה, או משיכת רילסים מתוך חומר ארוך שכבר צילמת.</p>
       </div>
-    </section>
-
-    <!-- ============================================================
-         WORK / SPECIALTY SECTION — the pitch copy below is finished,
-         real copy (not a placeholder). The first tile in the grid below
-         is a real edited clip; the other five are still placeholder
-         tiles — swap each one for a real thumbnail image or video once
-         you have edits to show, following the same pattern as the first:
-         <video class="thumb thumb-video" src="assets/reel-02.mp4"
-                poster="assets/reel-02-poster.jpg" preload="metadata"
-                controls playsinline></video>
-    ============================================================= -->
-    <section class="section work" id="work">
-      <p class="kicker">מה אני מספק</p>
-      <p class="lede">
-        אני הופך תוכן וידאו ארוך לתוכן קצר שעובד — קליפים חדים וקצביים,
-        בנויים במיוחד לטיקטוק, רילס ושורטס.
-      </p>
-      <p>
-        תוכן ארוך מלא ברגעים שאף אחד לא רואה — המשפט החד שקבור בדקה ה-42,
-        הריאקציה שהייתה עוצרת גלילה, קו העלילה שכבר קיים אם יודעים איפה
-        לחתוך. זו העבודה: לצפות בשעות של חומר גלם, למצוא את מה שבאמת שווה
-        צפייה, ולארוז את זה לפורמט שמתאים לאופן שבו צופים בווידאו היום.
-      </p>
-      <ul class="capabilities">
-        <li>איתור הרגעים החזקים ביותר מתוך חומר גלם ארוך — פודקאסטים, שידורים חיים, ראיונות, ולוגים</li>
-        <li>עריכה לשימור צפייה: קצב נכון, הוק בשנייה הראשונה, בלי רגעים מתים</li>
-        <li>כתוביות, מסגור ועיצוב מותאמים לכל פלטפורמה</li>
-        <li>זמן אספקה מהיר, כדי שהתוכן יישאר רלוונטי</li>
-      </ul>
-      <p>
-        אם יש לך תוכן ארוך שיושב בלי שימוש, זה חומר גלם — אני אעזור לך
-        להפוך אותו לזרם קבוע של קליפים קצרים.
-      </p>
-
-      <h3 class="label work-grid-label">עבודות אחרונות</h3>
-      <div class="thumb-grid">
-        <video class="thumb thumb-video" src="assets/reel-01.mp4" poster="assets/reel-01-poster.jpg" preload="metadata" controls playsinline></video>
-        <div class="thumb" aria-hidden="true"><span>רילס 02</span></div>
-        <div class="thumb" aria-hidden="true"><span>רילס 03</span></div>
-        <div class="thumb" aria-hidden="true"><span>רילס 04</span></div>
-        <div class="thumb" aria-hidden="true"><span>רילס 05</span></div>
-        <div class="thumb" aria-hidden="true"><span>רילס 06</span></div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PRICING SECTION — all tiers, prices, and line items below are
-         placeholders. Replace with your real packages before sending
-         this site to anyone. Delete the "הכי פופולרי" tag on the
-         Standard card if you don't want to highlight a tier.
-    ============================================================= -->
-    <section class="section pricing" id="pricing">
-      <h2 class="section-title">תמחור</h2>
 
       <div class="pricing-grid">
         <div class="price-card">
-          <h3>בסיסי</h3>
-          <p class="price"><span class="price-amount">[149] ₪</span> <span class="price-period">לפרויקט</span></p>
-          <ul class="price-items">
-            <li><span>עד 5 קליפים קצרים</span><span>כלול</span></li>
-            <li><span>כתוביות</span><span>כלול</span></li>
-            <li><span>זמן אספקה</span><span>3–5 ימים</span></li>
+          <h3>ריל בודד</h3>
+          <p class="price"><span class="price-amount">150 ₪</span> <span class="price-period">לריל</span></p>
+          <ul class="h-service-list">
+            <li>עריכה מלאה, מוכן להעלאה</li>
+            <li>כתוביות, סאונד, מוזיקה וצבע</li>
+            <li>עד 3 סבבי תיקונים</li>
           </ul>
-          <hr />
-          <p class="price-note">[הערה לדוגמה — למשל: "הכי טוב לבדיקת הפורמט"]</p>
-          <a class="price-cta" href="#contact">בואו נתחיל</a>
+          <p class="price-note">מתאים להתחלה — בלי התחייבות לכמות.</p>
         </div>
 
         <div class="price-card price-card-featured">
-          <p class="price-tag">הכי פופולרי</p>
-          <h3>סטנדרט</h3>
-          <p class="price"><span class="price-amount">[349] ₪</span> <span class="price-period">לחודש</span></p>
-          <ul class="price-items">
-            <li><span>עד 15 קליפים קצרים</span><span>כלול</span></li>
-            <li><span>כתוביות</span><span>כלול</span></li>
-            <li><span>עיצוב מותאם לפלטפורמה</span><span>כלול</span></li>
-            <li><span>זמן אספקה</span><span>48–72 שעות</span></li>
+          <p class="price-tag">הכי משתלם</p>
+          <h3>חבילה שבועית</h3>
+          <p class="price"><span class="price-amount">600 ₪</span> <span class="price-period">לשבוע · 4 רילסים</span></p>
+          <ul class="h-service-list">
+            <li>4 רילסים ערוכים במלואם</li>
+            <li>ניהול קבוע בפרויקט Frame.io</li>
+            <li>קצב שבועי מסודר מראש</li>
           </ul>
-          <hr />
-          <p class="price-note">[הערה לדוגמה — למשל: "הכי פופולרי ליוצרים שמפרסמים כל שבוע"]</p>
-          <a class="price-cta" href="#contact">בואו נתחיל</a>
+          <p class="price-note">≈ 2,400–2,550 ₪ לחודש.</p>
         </div>
 
         <div class="price-card">
-          <h3>פרו</h3>
-          <p class="price"><span class="price-amount">בהתאמה</span> <span class="price-period">אישית</span></p>
-          <ul class="price-items">
-            <li><span>קליפים ללא הגבלה</span><span>כלול</span></li>
-            <li><span>זמן אספקה מועדף</span><span>24–48 שעות</span></li>
-            <li><span>עורך אישי</span><span>כלול</span></li>
-            <li><span>שיחת אסטרטגיה</span><span>חודשי</span></li>
+          <h3>משיכה מחומר ארוך</h3>
+          <p class="price"><span class="price-amount">80 ₪</span> <span class="price-period">לשעת עבודה</span></p>
+          <ul class="h-service-list">
+            <li>מעבר על הרצאה, שיעור או פודקאסט</li>
+            <li>איתור הרגעים החזקים וחיתוך גס</li>
+            <li>רשימת מועמדים לאישור לפני עריכה</li>
           </ul>
-          <hr />
-          <p class="price-note">[הערה לדוגמה — למשל: "לערוצים שמגדילים קצב פרסום קבוע"]</p>
-          <a class="price-cta" href="#contact">לקביעת שיחה</a>
+          <p class="price-note">העריכה המלאה מתומחרת בנפרד, לפי ריל.</p>
         </div>
       </div>
 
-      <div class="dots" aria-hidden="true">
-        <span class="dot dot-active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
+      <div class="h-extra">
+        <p><strong>כרטיס CTA מעוצב</strong> — כרטיס סיום קבוע לכל הרילסים, עם תיקונים עד שיהיה מדויק. <span class="h-gold">150 ₪ חד-פעמי.</span></p>
+        <a class="btn btn-ghost" href="intake.html">מה הכי מתאים לי?</a>
       </div>
     </section>
 
-    <!-- ============================================================
-         REVIEWS SECTION — all names, quotes, and avatars are
-         placeholders. Replace with real client testimonials before
-         sending this site to anyone. Remove a card if you only have
-         one or two real reviews to show.
-    ============================================================= -->
-    <section class="section reviews" id="reviews">
-      <h2 class="section-title">המלצות</h2>
+    <section class="section reveal" id="included">
+      <div class="h-head">
+        <p class="kicker">02 · מה כלול</p>
+        <h2 class="section-title">כל ריל מגיע ערוך במלואו</h2>
+        <p>בלי תוספות מפתיעות בהמשך — זה מה שנכנס לכל ריל, בכל חבילה.</p>
+      </div>
 
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="avatar-placeholder" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <p class="review-name">[שם הלקוח]</p>
-          <p class="review-quote">"[המלצה לדוגמה — יש להחליף בציטוט אמיתי על זמן אספקה, איכות או תוצאות.]"</p>
-          <span class="read-more">לקריאה נוספת ←</span>
-        </div>
+      <ul class="h-checks">
+        <li><span class="h-check" aria-hidden="true">✓</span>ניקוי ושיפור סאונד</li>
+        <li><span class="h-check" aria-hidden="true">✓</span>מוזיקת רקע ואפקטים</li>
+        <li><span class="h-check" aria-hidden="true">✓</span>עריכת צבע</li>
+        <li><span class="h-check" aria-hidden="true">✓</span>בירולים (B-Roll)</li>
+        <li><span class="h-check" aria-hidden="true">✓</span>קאטים ומעברים</li>
+        <li><span class="h-check" aria-hidden="true">✓</span>כתוביות מסונכרנות</li>
+        <li><span class="h-check" aria-hidden="true">✓</span>עד 3 סבבי תיקונים</li>
+        <li><span class="h-check" aria-hidden="true">✓</span>קובץ סופי מוכן להעלאה</li>
+      </ul>
+    </section>
 
-        <div class="review-card">
-          <div class="avatar-placeholder" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <p class="review-name">[שם הלקוח]</p>
-          <p class="review-quote">"[המלצה לדוגמה — יש להחליף בציטוט אמיתי על זמן אספקה, איכות או תוצאות.]"</p>
-          <span class="read-more">לקריאה נוספת ←</span>
-        </div>
+    <section class="section reveal" id="process">
+      <div class="h-head">
+        <p class="kicker">03 · תהליך העבודה</p>
+        <h2 class="section-title">מהצילום ועד הקובץ הסופי</h2>
+        <p>תהליך קבוע וברור, כדי שתמיד תדעו איפה הדברים עומדים.</p>
+      </div>
 
-        <div class="review-card">
-          <div class="avatar-placeholder" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <p class="review-name">[שם הלקוח]</p>
-          <p class="review-quote">"[המלצה לדוגמה — יש להחליף בציטוט אמיתי על זמן אספקה, איכות או תוצאות.]"</p>
-          <span class="read-more">לקריאה נוספת ←</span>
+      <ol class="h-steps">
+        <li>
+          <h3>שולחים חומר</h3>
+          <p>לתיקיית Google Drive משותפת, מיד אחרי הצילום. קבצים כבדים — ב-WeTransfer.</p>
+        </li>
+        <li>
+          <h3>טיוטה ראשונה</h3>
+          <p><strong>עד יומיים עסקים</strong> מרגע שהחומר אצלי.</p>
+        </li>
+        <li>
+          <h3>הערות ב-Frame.io</h3>
+          <p>ישירות על ציר הזמן — לוחצים על השנייה המדויקת וכותבים. בלי התקנה.</p>
+        </li>
+        <li>
+          <h3>קובץ סופי</h3>
+          <p>כל סבב תיקונים חוזר <strong>תוך 48 שעות</strong>, והקובץ נשלח מוכן להעלאה.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section reveal" id="work">
+      <div class="h-head">
+        <p class="kicker">04 · עבודות</p>
+        <h2 class="section-title">דוגמה מהעבודה</h2>
+      </div>
+
+      <div class="h-work">
+        <video src="assets/reel-01.mp4" poster="assets/reel-01-poster.jpg" preload="metadata" controls playsinline></video>
+        <div class="h-work-copy">
+          <blockquote>ריל שנחתך מתוך שיחה ארוכה — הוק בשנייה הראשונה, כתוביות מודגשות, וסיום שמחזיר לפעולה.</blockquote>
+          <p>
+            תוכן ארוך מלא ברגעים שאף אחד לא רואה: המשפט החד שקבור בדקה ה-42, הריאקציה
+            שהייתה עוצרת גלילה, קו העלילה שכבר קיים אם יודעים איפה לחתוך. זו העבודה —
+            לעבור על החומר, למצוא את מה ששווה צפייה, ולארוז אותו לפורמט שבו צופים היום.
+          </p>
+          <a class="btn btn-ghost" href="https://wa.me/972584226979?text=%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A8%D7%90%D7%95%D7%AA%20%D7%A2%D7%95%D7%93%20%D7%93%D7%95%D7%92%D7%9E%D7%90%D7%95%D7%AA%3F" target="_blank" rel="noopener">לראות עוד דוגמאות</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="about">
+      <div class="h-head">
+        <p class="kicker">05 · עליי</p>
+        <h2 class="section-title">מי עורך לכם</h2>
+      </div>
+
+      <div class="h-about">
+        <img src="assets/nik-portrait.jpg" alt="ניקיטה קורבטוב" width="400" height="400" loading="lazy" />
+        <div>
+          <p>
+            היי! אני ניקיטה, בקצרה אפשר ניק. אני הופך תוכן ארוך לקטעים קצרים וקולעים —
+            לתפוס את הצופה במשפט חזק ולהחזיק אותו עם עריכת סאונד ווידאו איכותית, זה הקטע שלי.
+          </p>
+          <p>
+            מעבר לעריכה, אני קצת אובססיבי לגבי הפרטים הקטנים — הקאט המדויק, הטיימינג של
+            הכתובית, הרגע הנכון להכניס את המוזיקה. זה מה שהופך קליפ טוב לקליפ שלא מפסיקים
+            לצפות בו.
+          </p>
+          <h3 class="label">תוכנות עריכה</h3>
+          <ul class="h-tools">
+            <li>Premiere Pro</li>
+            <li>After Effects</li>
+            <li>CapCut</li>
+            <li>Frame.io</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="faq">
+      <div class="h-head">
+        <p class="kicker">06 · שאלות נפוצות</p>
+        <h2 class="section-title">מה שרוב האנשים שואלים</h2>
+      </div>
+
+      <div class="h-faq">
+        <details>
+          <summary>כמה זמן לוקח לקבל את הריל הראשון?</summary>
+          <p>טיוטה ראשונה עד יומיים עסקים מרגע שהחומר אצלי. כל סבב תיקונים חוזר תוך 48 שעות, ועד 3 סבבים כלולים במחיר.</p>
+        </details>
+        <details>
+          <summary>איך שולחים לי את החומר?</summary>
+          <p>פותחים תיקיית Google Drive משותפת ומעלים אליה מיד אחרי הצילום. לקבצים כבדים במיוחד אפשר להשתמש ב-WeTransfer.</p>
+        </details>
+        <details>
+          <summary>איך עובדים על תיקונים?</summary>
+          <p>כל ריל עולה לפרויקט משותף ב-Frame.io. אתם מקבלים קישור לצפייה שעובד בטלפון ובדפדפן בלי התקנה, ומשאירים הערה על השנייה המדויקת בסרטון. אני מתקן ומעלה גרסה מעודכנת לאותו קישור.</p>
+        </details>
+        <details>
+          <summary>אין לי ציוד מקצועי — זו בעיה?</summary>
+          <p>לא. טלפון עדכני, מיקרופון דש קטן ותאורה פשוטה מספיקים בהחלט לרילסים. אשמח לשלוח המלצות ציוד מדויקות בטווח מחירים שמתאים לכם.</p>
+        </details>
+        <details>
+          <summary>אפשר להוציא רילסים מהרצאה ארוכה?</summary>
+          <p>בדיוק בשביל זה יש את שירות המשיכה מחומר ארוך: אני עובר על החומר, מאתר את הרגעים החזקים ומכין רשימת מועמדים לאישור שלכם — ורק אז עוברים לעריכה מלאה.</p>
+        </details>
+        <details>
+          <summary>איך עובד התשלום?</summary>
+          <p>בעבודה שוטפת — תשלום שבועי בסוף כל שבוע עבודה, לפי מספר הרילסים שנמסרו בפועל. בריל בודד משלמים על הריל עצמו.</p>
+        </details>
       </div>
     </section>
 
   </main>
 
-  <!-- ============================================================
-       FOOTER / CONTACT
-       - Replace the email and links below with your real contact info.
-       - Circular photo: reuse your photo file again here.
-       - Social links: uncomment the ones you want, fill in real URLs.
-         Brand names (Instagram/TikTok/YouTube) are left untranslated,
-         which is standard practice.
-  ============================================================= -->
-  <footer class="footer" id="contact">
-    <img src="assets/photo.jpg" alt="ניקיטה" class="footer-photo" />
-    <p class="footer-line">בואו נהפוך את התוכן הארוך שלך ללהיט הקצר הבא.</p>
-    <a class="contact-link" href="mailto:your@email.com">your@email.com</a>
-    <nav class="social-links" aria-label="קישורים לרשתות חברתיות">
-      <!-- <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a> -->
-      <!-- <a href="https://tiktok.com/@yourhandle" target="_blank" rel="noopener">TikTok</a> -->
-      <!-- <a href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube</a> -->
-    </nav>
+  <section class="h-cta">
+    <h2>יש לכם חומר שיושב בלי שימוש?</h2>
+    <p>שלחו לי הודעה קצרה או מלאו שאלון של שתי דקות, ואחזור אליכם עם הצעה מדויקת.</p>
+    <div class="h-cta-actions">
+      <a class="btn btn-primary" href="https://wa.me/972584226979?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%99%D7%A7%D7%99%D7%98%D7%94%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A" target="_blank" rel="noopener">דברו איתי בוואטסאפ</a>
+      <a class="btn btn-ghost" href="intake.html">למילוי השאלון</a>
+    </div>
+  </section>
+
+  <footer class="h-footer">
+    <p><strong>ניקיטה קורבטוב</strong> · Operatore · עריכת וידאו</p>
+    <p>רילסים · שורטס · יוטיוב</p>
   </footer>
+
+  <script>
+    // Reveal sections as they scroll into view.
+    const revealTargets = document.querySelectorAll('.reveal');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      revealTargets.forEach((target) => observer.observe(target));
+    }
+  </script>
 
 </body>
 </html>

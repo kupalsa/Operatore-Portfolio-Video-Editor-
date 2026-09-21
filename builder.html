@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>בניית הצעת מחיר | Operatore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="builder.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PROPOSAL BUILDER — Nik's internal tool.
+       Everything runs in the browser: drafts live in localStorage and
+       the finished proposal travels inside the link it produces.
+  ============================================================= -->
+
+  <div class="topbar b-topbar">
+    <a href="./" class="logo-mark" aria-label="Operatore">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 11L22 16L13 21V11Z" fill="currentColor"/>
+      </svg>
+      <span>Operat<b>ore</b></span>
+    </a>
+
+    <div class="b-top-actions">
+      <button type="button" class="btn btn-ghost" id="new-btn">הצעה חדשה</button>
+      <button type="button" class="btn btn-ghost" id="drafts-btn">טיוטות</button>
+      <button type="button" class="btn btn-primary" id="link-btn">יצירת קישור</button>
+    </div>
+  </div>
+
+  <p class="b-status" id="status" role="status" aria-live="polite"></p>
+
+  <main class="b-main">
+
+    <section class="b-form" aria-label="עריכת ההצעה">
+      <div class="b-panel">
+        <h2 class="label">פרטי ההצעה</h2>
+        <div class="b-grid">
+          <label>שם הלקוח<input type="text" id="f-client" placeholder="לדוגמה: רונה רונית פינגל" /></label>
+          <label>תאריך<input type="text" id="f-date" placeholder="21.09.2026" /></label>
+        </div>
+        <label>כותרת עליונה<input type="text" id="f-title" placeholder="הצעת שירות — עריכת וידאו" /></label>
+        <label>שורת משנה<input type="text" id="f-subtitle" placeholder="עריכה שוטפת · 4 רילסים בשבוע" /></label>
+        <label>פתיח <span class="b-hint">(אופציונלי — כל שורה תוצג כפסקה)</span>
+          <textarea id="f-intro" rows="3" placeholder="כמה משפטים לפתיחה..."></textarea>
+        </label>
+      </div>
+
+      <div class="b-panel">
+        <div class="b-panel-head">
+          <h2 class="label">בלוקים בהצעה</h2>
+          <span class="b-hint" id="blocks-count"></span>
+        </div>
+
+        <div class="b-add">
+          <button type="button" class="btn btn-ghost" data-add="item">+ שירות ומחיר</button>
+          <button type="button" class="btn btn-ghost" data-add="text">+ טקסט חופשי</button>
+          <button type="button" class="btn btn-ghost" data-add="included">+ מה כלול</button>
+          <button type="button" class="btn btn-ghost" data-add="broll">+ בירול</button>
+          <button type="button" class="btn btn-ghost" data-add="process">+ תהליך העבודה</button>
+          <button type="button" class="btn btn-ghost" data-add="gear">+ ציוד</button>
+        </div>
+
+        <div class="b-blocks" id="blocks"></div>
+      </div>
+
+      <div class="b-panel">
+        <h2 class="label">סיום ההצעה</h2>
+        <label>משפט סיום<input type="text" id="f-closing" placeholder="נתחיל?" /></label>
+        <div class="b-grid">
+          <label>וואטסאפ<input type="text" id="f-whatsapp" dir="ltr" placeholder="972584226979" /></label>
+          <label>קישור לעמוד הלקוח <span class="b-hint">(אופציונלי)</span><input type="text" id="f-client-page" dir="ltr" placeholder="https://script.google.com/..." /></label>
+        </div>
+        <label class="b-checkbox"><input type="checkbox" id="f-summary" /> להציג טבלת סיכום מחירים</label>
+      </div>
+
+      <div class="b-panel">
+        <h2 class="label">קובץ</h2>
+        <div class="b-add">
+          <button type="button" class="btn btn-ghost" id="save-btn">שמירת טיוטה</button>
+          <button type="button" class="btn btn-ghost" id="export-btn">ייצוא קובץ</button>
+          <label class="btn btn-ghost b-file">ייבוא קובץ<input type="file" id="import-input" accept="application/json" hidden /></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-preview" aria-label="תצוגה מקדימה">
+      <div class="b-preview-head">
+        <h2 class="label">תצוגה מקדימה</h2>
+        <div class="b-preview-actions">
+          <button type="button" class="btn btn-ghost" id="open-btn">פתיחה בלשונית</button>
+          <button type="button" class="btn btn-ghost" id="wa-btn">שליחה בוואטסאפ</button>
+        </div>
+      </div>
+      <iframe id="preview" title="תצוגה מקדימה של ההצעה" loading="lazy"></iframe>
+    </section>
+
+  </main>
+
+  <div class="b-drawer" id="drafts-drawer" hidden>
+    <div class="b-drawer-panel" role="dialog" aria-label="טיוטות שמורות">
+      <div class="b-drawer-head">
+        <h2 class="label">טיוטות שמורות</h2>
+        <button type="button" class="btn btn-ghost" id="drafts-close">סגירה</button>
+      </div>
+      <div id="drafts-list" class="b-drafts"></div>
+    </div>
+  </div>
+
+  <script src="proposal-data.js"></script>
+  <script src="builder.js"></script>
+
+</body>
+</html>

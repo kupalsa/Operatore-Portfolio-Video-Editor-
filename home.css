@@ -1,0 +1,548 @@
+/* Home page — Operatore. Builds on the tokens in styles.css. */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Nav ---------- */
+
+.h-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.h-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.h-nav a:hover {
+  color: var(--color-text);
+  background: var(--color-bg-raised);
+}
+
+.h-nav-cta {
+  padding: 9px 18px !important;
+  border: 1px solid var(--color-accent);
+  color: var(--color-text) !important;
+  background: rgba(33, 150, 243, 0.12);
+}
+
+@media (max-width: 720px) {
+  .h-nav a:not(.h-nav-cta) {
+    display: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.h-hero {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 64px 24px 72px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.h-hero h1 {
+  margin: 0 0 20px;
+  font-size: clamp(38px, 6.2vw, 68px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.h-hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--color-accent-2), var(--color-gold-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.h-hero-lead {
+  margin: 0 0 32px;
+  max-width: 48ch;
+  font-size: clamp(17px, 2vw, 19px);
+  color: var(--color-muted);
+}
+
+.h-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.h-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.h-chips li {
+  padding: 7px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.h-chips b {
+  color: var(--color-text);
+}
+
+/* Portrait with a soft gradient ring */
+.h-portrait {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 340px);
+  aspect-ratio: 4 / 5;
+}
+
+.h-portrait::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 28px;
+  background: linear-gradient(150deg, var(--color-accent-2), var(--color-accent) 45%, transparent 75%);
+  opacity: 0.55;
+}
+
+.h-portrait img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  object-fit: cover;
+  display: block;
+  box-shadow: var(--shadow-card);
+}
+
+.h-portrait figcaption {
+  position: absolute;
+  inset-inline-start: 16px;
+  bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 22, 40, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Section furniture ---------- */
+
+.h-head {
+  max-width: 62ch;
+  margin-bottom: 36px;
+}
+
+.section .h-head p {
+  margin: 0;
+  font-size: clamp(16px, 1.8vw, 18px);
+  color: var(--color-muted);
+}
+
+.h-gold {
+  color: var(--color-gold-2);
+}
+
+/* ---------- Services ---------- */
+
+.h-service-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  flex-grow: 1;
+}
+
+.h-service-list li {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 14.5px;
+  color: var(--color-muted);
+}
+
+.h-service-list li::before {
+  content: "✓";
+  color: var(--color-accent-2);
+  font-weight: 900;
+}
+
+.h-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 18px 22px;
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-gold);
+  border-radius: var(--radius);
+  background: var(--color-bg-raised);
+}
+
+.section .h-extra p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.h-extra strong {
+  color: var(--color-text);
+}
+
+/* ---------- Included ---------- */
+
+.h-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 12px;
+}
+
+.h-checks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-raised);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.h-check {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(79, 195, 247, 0.14);
+  color: var(--color-accent-2);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* ---------- Process ---------- */
+
+.h-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.h-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 22px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--color-bg-raised-2), var(--color-bg-raised) 70%);
+}
+
+.h-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  color: #06111c;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+/* Arrow to the next step — points left in RTL */
+.h-steps li:not(:last-child)::after {
+  content: "←";
+  position: absolute;
+  top: 34px;
+  inset-inline-end: -18px;
+  width: 14px;
+  text-align: center;
+  color: var(--color-muted-2);
+  font-weight: 700;
+}
+
+.h-steps h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.section .h-steps p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.h-steps strong {
+  color: var(--color-accent-2);
+}
+
+/* ---------- Work ---------- */
+
+.h-work {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.h-work video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius);
+  background: #000;
+  display: block;
+  box-shadow: var(--shadow-card);
+}
+
+.section .h-work-copy p {
+  color: var(--color-muted);
+}
+
+.h-work-copy blockquote {
+  margin: 0 0 20px;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--color-gold);
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+/* ---------- About ---------- */
+
+.h-about {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.h-about img {
+  width: 100%;
+  border-radius: var(--radius);
+  object-fit: cover;
+  display: block;
+}
+
+.h-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.h-tools li {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg-raised);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- FAQ ---------- */
+
+.h-faq {
+  display: grid;
+  gap: 10px;
+}
+
+.h-faq details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-raised);
+  overflow: hidden;
+}
+
+.h-faq summary {
+  padding: 18px 22px;
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.h-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.h-faq summary::after {
+  content: "+";
+  color: var(--color-accent-2);
+  font-weight: 900;
+}
+
+.h-faq details[open] summary::after {
+  content: "−";
+}
+
+.section .h-faq p {
+  margin: 0;
+  padding: 0 22px 20px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+/* ---------- Closing CTA ---------- */
+
+.h-cta {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 72px 24px 96px;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+}
+
+.h-cta h2 {
+  margin: 0 auto 14px;
+  max-width: 18ch;
+  font-size: clamp(28px, 4.6vw, 44px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.h-cta > p {
+  margin: 0 auto 28px;
+  max-width: 46ch;
+  color: var(--color-muted);
+}
+
+.h-cta-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.h-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--color-muted-2);
+}
+
+.h-footer strong {
+  color: var(--color-muted);
+}
+
+/* ---------- Scroll reveal ---------- */
+
+/* Content is visible by default; the script opts in to the animation,
+   so a JS failure can never leave the page blank. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .h-hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-top: 40px;
+  }
+
+  .h-portrait {
+    order: -1;
+    width: min(100%, 300px);
+  }
+
+  .h-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .h-steps li:not(:last-child)::after {
+    display: none;
+  }
+
+  .h-work,
+  .h-about {
+    grid-template-columns: 1fr;
+  }
+
+  .h-work video {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .h-about img {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 520px) {
+  .h-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .h-hero-actions .btn,
+  .h-cta-actions .btn {
+    flex: 1 1 100%;
+  }
+}
